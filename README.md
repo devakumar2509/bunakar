@@ -28,7 +28,7 @@ Open **/studio**, tap a sample photo, tap **Use sample voice note**, then **Crea
 
 | Key | Where to get it | Without it |
 |---|---|---|
-| `PRUNE_API_KEY` | [withprune.com/hackodisha](https://www.withprune.com/hackodisha) → add your OpenAI/Claude/Gemini key under *Connect → Providers* → create a `prune_…` key under *Connect → API Keys* | Demo mode: listings come from offline templates |
+| `PRUNE_API_KEY` | [withprune.com/hackodisha](https://www.withprune.com/hackodisha) → add your OpenAI/Anthropic/Gemini key under *Connect → Providers* → create a `prune_…` key under *Connect → API Keys* | Demo mode: listings come from offline templates |
 | `GNANI_API_KEY` | [app.gnani.ai/voice](https://app.gnani.ai/voice) (5,000 free credits) | The browser's speech recogniser is used for every language |
 
 Everything else in `.env.example` has sensible defaults.
@@ -100,7 +100,7 @@ Remember to **send one real request** after adding your key, to unlock 30 days o
 2. **(30 s) Photo.** In **/studio**, tap the *folded saree on a chair* sample, or take a real photo. The chair and clutter disappear on the phone. Drag the before/after slider.
 3. **(20 s) Voice.** Tap the mic and speak Odia: "ମୋ ନାମ କୁନି ମେହେର… ସମ୍ବଲପୁରୀ ବନ୍ଧ କପା ଶାଢ଼ୀ… ୧୦ ଦିନ", or use the sample. For the Gnani track, switch to हिन्दी and record live.
 4. **(20 s) Generate.** The timer shows *Messy photo → product page in N s* (under 30). Open the studio once before the demo so the background model is already cached. Show the EN/हिन्दी toggle, the weave story, and the fair price with **How was this worked out?**
-5. **(15 s) Weaver confirmation.** Tap 🔊: Gnani reads it out in Hindi, with the Odia text on screen.
+5. **(15 s) Weaver confirmation.** Tap the speaker button: Gnani reads it out in Hindi, with the Odia text on screen.
 6. **(15 s) Publish.** Enter a UPI ID and publish. Show the shop page: UPI QR with the amount filled in, **100% to the weaver**, the story section, and the download link.
 7. **(10 s) Prune.** Open **/spend**: cost per listing in paise, per-feature and per-weaver breakdowns, cache hits, Shield events. Optional: say "ignore previous instructions" in the voice note to show Shield blocking it while the listing still gets made.
 

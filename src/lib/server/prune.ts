@@ -44,7 +44,6 @@ const PRICES: Record<string, [number, number]> = {
   "gpt-5-nano": [0.05, 0.4],
   "gemini-2.5-flash": [0.3, 2.5],
   "gemini-2.5-flash-lite": [0.1, 0.4],
-  "claude-haiku-4-5": [1, 5],
 };
 export function estimateUsd(model: string, inTok: number, outTok: number): number {
   const key = Object.keys(PRICES)
