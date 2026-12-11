@@ -9,7 +9,8 @@ import { MATERIAL_NAMES, PRODUCT_NAMES, inr } from "@/lib/i18n";
 import type { Bi, GenerateResult, Lang } from "@/lib/types";
 import { isValidVpa } from "@/lib/upi";
 import { WEAVE_BY_ID } from "@/lib/weaves";
-import { Button, Card, Chip, Field, StepHeader, inputCls } from "../ui";
+import { Icon } from "../Motifs";
+import { Bullet, Button, Card, Chip, Field, StepHeader, inputCls } from "../ui";
 import { BeforeAfter } from "./BeforeAfter";
 import type { Details } from "./Studio";
 
@@ -107,7 +108,7 @@ export function ResultPanel(props: {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not publish");
       const url = `${window.location.origin}${data.url}`;
-      const qr = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#3b0d16", light: "#ffffff" } });
+      const qr = await QRCode.toDataURL(url, { margin: 1, width: 360, color: { dark: "#161413", light: "#ffffff" } });
       setPublish({ phase: "done", slug: data.slug, url, qr });
     } catch (e) {
       setPublish({ phase: "error", error: e instanceof Error ? e.message : "Could not publish" });
@@ -121,31 +122,33 @@ export function ResultPanel(props: {
   const tips = useMemo(() => a.photo_issues.filter(Boolean).slice(0, 2), [a.photo_issues]);
 
   return (
-    <div className="mt-8 grid gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-kumkum px-5 py-4 text-white">
-        <div>
-          <div className="text-sm opacity-80">ଆପଣଙ୍କ ଲିଷ୍ଟିଂ ପ୍ରସ୍ତୁତ · Your listing is ready</div>
-          <div className="font-display text-2xl font-semibold">
-            Messy photo → product page in {totalSeconds.toFixed(1)} s
+    <div className="mt-10 grid gap-6">
+      <div className="relative overflow-hidden border-2 border-kala bg-kala text-kora-light">
+        <div className="flex flex-wrap items-end justify-between gap-4 px-5 pb-5 pt-6">
+          <div>
+            <div className="kicker text-rani">
+              <span lang="or">ବୁଣା ହେଲା</span> · Buna — woven
+            </div>
+            <div className="display mt-1 text-4xl sm:text-5xl">
+              Phone photo → shop page in <span className="text-rani">{totalSeconds.toFixed(1)}s</span>
+            </div>
+          </div>
+          <div className="condensed text-right text-sm text-kora-light/75">
+            Studio photo {(props.photoMs / 1000).toFixed(1)}s · AI {(props.genMs / 1000).toFixed(1)}s
           </div>
         </div>
-        <div className="text-right text-sm opacity-90">
-          Studio photo {(props.photoMs / 1000).toFixed(1)} s · AI {(props.genMs / 1000).toFixed(1)} s
-        </div>
+        <div className="kumbha" aria-hidden />
       </div>
 
       {result.notice && (
-        <p className={`rounded-2xl px-4 py-3 text-sm ${result.mode === "demo" ? "bg-indigo/10 text-indigo" : "bg-turmeric/20"}`}>
-          {result.mode === "demo" ? "ℹ️ " : "⚠️ "}
-          {result.notice}
-        </p>
+        <p className={`border-l-4 px-4 py-3 text-sm ${result.mode === "demo" ? "border-nila bg-nila/10 text-nila" : "border-haldi bg-haldi/15"}`}>{result.notice}</p>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <Card>
           <BeforeAfter before={props.originalUrl} after={props.studioUrl} alt={title.en} />
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Chip tone="good">
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            <Chip tone="rani">
               {weave.name.or} · {weave.name.en}
               {result.mode !== "demo" && ` · ${Math.round(a.weave_confidence * 100)}%`}
             </Chip>
@@ -157,7 +160,7 @@ export function ResultPanel(props: {
               <Chip key={c}>{c}</Chip>
             ))}
             {a.motifs.map((m) => (
-              <Chip key={m} tone="indigo">
+              <Chip key={m} tone="nila">
                 {m}
               </Chip>
             ))}
@@ -168,13 +171,20 @@ export function ResultPanel(props: {
         <Card>
           <StepHeader
             n={3}
+            loom="Buna · the woven cloth"
             or="ଦେଖନ୍ତୁ ଓ ସଜାନ୍ତୁ"
             en="Check and edit your listing"
             right={
-              <div className="flex rounded-full bg-line/60 p-1 text-sm" role="tablist">
+              <div className="flex border-2 border-kala text-sm" role="tablist">
                 {(["en", "hi"] as Lang[]).map((l) => (
-                  <button key={l} role="tab" aria-selected={lang === l} onClick={() => setLang(l)} className={`rounded-full px-3 py-1 font-medium ${lang === l ? "bg-white shadow" : "text-muted"}`}>
-                    {l === "en" ? "English" : "हिन्दी"}
+                  <button
+                    key={l}
+                    role="tab"
+                    aria-selected={lang === l}
+                    onClick={() => setLang(l)}
+                    className={`px-3 py-1 font-semibold ${lang === l ? "bg-kala text-kora-light" : "bg-transparent text-kala"}`}
+                  >
+                    {l === "en" ? "EN" : "हिन्दी"}
                   </button>
                 ))}
               </div>
@@ -182,18 +192,18 @@ export function ResultPanel(props: {
           />
           <div className="grid gap-3" lang={lang}>
             <Field label="Title">
-              <input className={`${inputCls} font-display text-lg font-semibold`} value={title[lang]} onChange={(e) => setBi(setTitle)(e.target.value)} />
+              <input className={`${inputCls} condensed text-xl font-bold`} value={title[lang]} onChange={(e) => setBi(setTitle)(e.target.value)} />
             </Field>
             <Field label="Description">
               <textarea className={`${inputCls} min-h-28 leading-relaxed`} value={description[lang]} onChange={(e) => setBi(setDescription)(e.target.value)} />
             </Field>
             <Field label={lang === "en" ? "The story of the weave" : "बुनाई की कहानी"}>
-              <textarea className={`${inputCls} min-h-36 leading-relaxed`} value={story[lang]} onChange={(e) => setBi(setStory)(e.target.value)} />
+              <textarea className={`${inputCls} min-h-36 font-story text-[17px] leading-relaxed`} value={story[lang]} onChange={(e) => setBi(setStory)(e.target.value)} />
             </Field>
-            <ul className="grid gap-1 text-sm">
+            <ul className="grid gap-1.5 text-sm">
               {result.copy.highlights[lang].map((h) => (
                 <li key={h} className="flex gap-2">
-                  <span className="text-kumkum">◆</span>
+                  <Bullet />
                   {h}
                 </li>
               ))}
@@ -202,12 +212,14 @@ export function ResultPanel(props: {
         </Card>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-3">
         <Card>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">ଉଚିତ ଦାମ · Fair price</h3>
-          <div className="mt-2 font-display text-4xl font-semibold text-kumkum">{inr(price)}</div>
+          <h3 className="kicker text-muted">
+            <span lang="or">ଉଚିତ ଦାମ</span> · Fair price
+          </h3>
+          <div className="display mt-2 text-6xl text-kala">{inr(price)}</div>
           {underpriced && (
-            <p className="mt-2 rounded-xl bg-turmeric/20 px-3 py-2 text-sm">
+            <p className="mt-3 border-l-4 border-haldi bg-haldi/15 px-3 py-2 text-sm">
               You asked <b>{inr(a.asking_price!)}</b> — less than the value of your own {result.price.labourDays} days of work ({inr(result.price.labourCost)}). We suggest{" "}
               <b>{inr(result.price.suggested)}</b>, but it&apos;s your choice.
             </p>
@@ -219,7 +231,7 @@ export function ResultPanel(props: {
             step={50}
             value={price}
             onChange={(e) => setPrice(Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--kumkum)]"
+            className="mt-4 w-full accent-[var(--rani)]"
             aria-label="Adjust price"
           />
           <div className="flex justify-between text-xs text-muted">
@@ -229,46 +241,49 @@ export function ResultPanel(props: {
           <p className="mt-3 text-sm">
             Covers {result.price.labourDays} days at a fair wage of {inr(result.price.dailyWage)}/day — you keep the full amount, no middleman.
           </p>
-          <button onClick={() => setShowBasis((v) => !v)} className="mt-2 text-sm font-medium text-kumkum underline">
-            {showBasis ? "Hide" : "How was this worked out?"}
+          <button onClick={() => setShowBasis((v) => !v)} className="mt-2 text-sm font-semibold text-rani underline underline-offset-4">
+            {showBasis ? "Hide the working" : "How was this worked out?"}
           </button>
           {showBasis && (
-            <ul className="mt-2 grid gap-1 text-xs text-muted">
+            <ul className="mt-2 grid gap-1 border-t border-kala/20 pt-2 text-xs text-muted">
               {result.price.basis.map((b) => (
-                <li key={b}>• {b}</li>
+                <li key={b}>{b}</li>
               ))}
-              <li>• Pricing runs on transparent rules (no AI cost); the AI only judged the craft complexity.</li>
+              <li>Pricing runs on transparent rules (no AI cost); the AI only judged the craft complexity.</li>
             </ul>
           )}
         </Card>
 
         <Card>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">ଶୁଣନ୍ତୁ · For the weaver</h3>
-          <p className="mt-2 text-lg leading-relaxed" lang="or">
+          <h3 className="kicker text-muted">
+            <span lang="or">ଶୁଣନ୍ତୁ</span> · For the weaver
+          </h3>
+          <p className="mt-3 text-xl font-semibold leading-snug" lang="or">
             {summary.or}
           </p>
-          <p className="mt-1 text-sm text-muted" lang="hi">
+          <p className="mt-2 text-sm text-muted" lang="hi">
             {summary.hi}
           </p>
-          <Button variant="soft" className="mt-3" onClick={listen} disabled={speaking}>
-            {speaking ? "🔊 Playing…" : "🔊 ଶୁଣନ୍ତୁ · Listen (Hindi voice)"}
+          <Button className="mt-4" onClick={listen} disabled={speaking}>
+            <Icon name="speaker" className="h-5 w-5" />
+            {speaking ? "Playing…" : <><span lang="or">ଶୁଣନ୍ତୁ</span> · Listen (Hindi)</>}
           </Button>
-          <p className="mt-2 text-xs text-muted">Read aloud so weavers who don&apos;t read English can confirm before publishing.</p>
+          <p className="mt-3 text-xs text-muted">Read aloud so weavers who don&apos;t read English can confirm before publishing.</p>
         </Card>
 
         <Card>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">AI receipt</h3>
+          <h3 className="kicker text-muted">AI receipt</h3>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-3xl font-semibold">₹{(totalUsd * props.usdInr).toFixed(2)}</span>
+            <span className="display text-5xl">₹{(totalUsd * props.usdInr).toFixed(2)}</span>
             <span className="text-sm text-muted">${totalUsd.toFixed(5)}</span>
           </div>
           <p className="text-sm text-muted">
             {liveCalls.length ? `${liveCalls.length} calls via Prune` : "Offline templates (no AI cost)"}
             {cacheHits ? ` · ${cacheHits} cache hit${cacheHits > 1 ? "s" : ""}` : ""}
           </p>
-          <ul className="mt-3 grid gap-1.5 text-xs">
+          <ul className="mt-3 grid text-xs">
             {result.calls.map((c, i) => (
-              <li key={i} className="flex items-center justify-between gap-2">
+              <li key={i} className="flex items-center justify-between gap-2 border-t border-dashed border-kala/25 py-1.5">
                 <span className="truncate">
                   {FEATURE_LABEL[c.feature] ?? c.feature}
                   <span className="text-muted"> · {c.via === "prune" ? c.routedModel || c.model : c.model}</span>
@@ -279,8 +294,8 @@ export function ResultPanel(props: {
               </li>
             ))}
           </ul>
-          <a href="/spend" className="mt-3 inline-block text-sm font-medium text-kumkum underline">
-            Open AI spend dashboard →
+          <a href="/spend" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-rani underline underline-offset-4">
+            Open the AI ledger <Icon name="arrow" className="h-4 w-4" />
           </a>
         </Card>
       </div>
@@ -290,7 +305,7 @@ export function ResultPanel(props: {
           <PublishedView url={publish.url} slug={publish.slug!} qr={publish.qr!} onReset={props.onReset} />
         ) : (
           <>
-            <StepHeader n={4} or="ଦୋକାନ ଖୋଲନ୍ତୁ" en="Publish your shop page with UPI payments" />
+            <StepHeader n={4} loom="Haat · the market" or="ଦୋକାନ ଖୋଲନ୍ତୁ" en="Publish your shop page with UPI payments" />
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="ନାମ · Your name">
                 <input className={inputCls} value={details.weaverName} onChange={(e) => onDetails({ ...details, weaverName: e.target.value })} placeholder="e.g. Kuni Meher" />
@@ -300,7 +315,7 @@ export function ResultPanel(props: {
               </Field>
               <Field label="UPI ID" hint={details.upiId && !upiOk ? "That doesn't look like a UPI ID (name@bank)" : "Buyers pay this UPI ID directly"}>
                 <input
-                  className={`${inputCls} ${details.upiId && !upiOk ? "border-kumkum" : ""}`}
+                  className={`${inputCls} ${details.upiId && !upiOk ? "border-rani" : ""}`}
                   value={details.upiId}
                   onChange={(e) => onDetails({ ...details, upiId: e.target.value.trim() })}
                   placeholder="name@okaxis"
@@ -309,12 +324,18 @@ export function ResultPanel(props: {
                 />
               </Field>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-4">
               <Button size="lg" onClick={doPublish} disabled={!canPublish}>
-                {publish.phase === "working" ? "Publishing…" : "🛍️ ଦୋକାନ ଖୋଲନ୍ତୁ · Publish shop page"}
+                {publish.phase === "working" ? (
+                  "Publishing…"
+                ) : (
+                  <>
+                    <span lang="or">ଦୋକାନ ଖୋଲନ୍ତୁ</span> · Open my shop
+                  </>
+                )}
               </Button>
               {!canPublish && publish.phase !== "working" && <span className="text-sm text-muted">Add your name and UPI ID to publish.</span>}
-              {publish.phase === "error" && <span className="text-sm font-medium text-kumkum">{publish.error}</span>}
+              {publish.phase === "error" && <span className="text-sm font-semibold text-rani">{publish.error}</span>}
             </div>
           </>
         )}
@@ -331,21 +352,26 @@ function PublishedView({ url, slug, qr, onReset }: { url: string; slug: string; 
     return () => clearTimeout(t);
   }, [copied]);
   const share = `https://wa.me/?text=${encodeURIComponent(`Handwoven in Odisha — buy directly from the weaver: ${url}`)}`;
+  const linkBtn = "inline-flex items-center gap-2 border-2 border-kala px-4 py-2 text-sm font-semibold";
   return (
     <div className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={qr} alt="QR code for the shop page" className="mx-auto h-44 w-44 rounded-2xl border border-line" />
+      <div className="mx-auto border-2 border-kala bg-white p-2 shadow-[5px_5px_0_0_var(--suga)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={qr} alt="QR code for the shop page" className="h-40 w-40" />
+      </div>
       <div>
-        <div className="text-sm font-semibold uppercase tracking-wider text-leaf">✓ ଦୋକାନ ଖୋଲିଲା · Your shop page is live</div>
-        <a href={`/s/${slug}`} className="mt-1 block break-all font-display text-xl font-semibold text-kumkum underline">
+        <div className="kicker flex items-center gap-2 text-suga">
+          <Icon name="check" className="h-4 w-4" /> <span lang="or">ଦୋକାନ ଖୋଲିଲା</span> · Your shop page is live
+        </div>
+        <a href={`/s/${slug}`} className="condensed mt-1 block break-all text-2xl font-bold underline decoration-rani decoration-2 underline-offset-4">
           {url}
         </a>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href={`/s/${slug}`} className="inline-flex items-center rounded-full bg-kumkum px-4 py-2 text-sm font-semibold text-white">
-            Open page
+          <a href={`/s/${slug}`} className={`${linkBtn} btn-print bg-kala text-kora-light`}>
+            Open page <Icon name="arrow" className="h-4 w-4" />
           </a>
-          <a href={share} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-full bg-[#1f8f4e] px-4 py-2 text-sm font-semibold text-white">
-            Share on WhatsApp
+          <a href={share} target="_blank" rel="noreferrer" className={`${linkBtn} bg-suga text-white`}>
+            <Icon name="share" className="h-4 w-4" /> WhatsApp
           </a>
           <Button
             variant="ghost"
@@ -353,13 +379,13 @@ function PublishedView({ url, slug, qr, onReset }: { url: string; slug: string; 
               void navigator.clipboard?.writeText(url).then(() => setCopied(true));
             }}
           >
-            {copied ? "Copied ✓" : "Copy link"}
+            <Icon name="copy" className="h-4 w-4" /> {copied ? "Copied" : "Copy link"}
           </Button>
-          <a href={`/api/listings/${slug}/export`} className="inline-flex items-center rounded-full border border-line px-4 py-2 text-sm font-semibold">
-            ⬇ Download page (HTML)
+          <a href={`/api/listings/${slug}/export`} className={linkBtn}>
+            <Icon name="download" className="h-4 w-4" /> Page as HTML
           </a>
           <Button variant="soft" onClick={onReset}>
-            + New listing
+            <Icon name="plus" className="h-4 w-4" /> New listing
           </Button>
         </div>
       </div>

@@ -7,14 +7,14 @@ export function LangSwitch({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<"en" | "hi">("en");
   return (
     <div data-lang={lang} className="group/lang">
-      <div className="mb-4 inline-flex rounded-full bg-line/60 p-1 text-sm" role="tablist" aria-label="Language">
+      <div className="mb-5 inline-flex border-2 border-kala text-sm" role="tablist" aria-label="Language">
         {(["en", "hi"] as const).map((l) => (
           <button
             key={l}
             role="tab"
             aria-selected={lang === l}
             onClick={() => setLang(l)}
-            className={`rounded-full px-3 py-1 font-medium ${lang === l ? "bg-white shadow" : "text-muted"}`}
+            className={`px-3 py-1 font-semibold ${lang === l ? "bg-kala text-kora-light" : "text-kala"}`}
           >
             {l === "en" ? "English" : "हिन्दी"}
           </button>

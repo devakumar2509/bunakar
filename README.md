@@ -106,6 +106,18 @@ Remember to **send one real request** after adding your key, to unlock 30 days o
 
 ---
 
+## Design: Tana–Bana · Pasapalli
+
+The UI is built from the loom itself, not from a generic "heritage" palette:
+
+- **Colours named after Sambalpuri dyes and yarns:** *kala* lamp-black, *kora* raw cotton, *rani* pink, *suga* parrot green (used only for money and UPI), *nila* indigo. There's no maroon-and-gold.
+- **Motifs:** the *pasapalli* dice-board checks as selvedge bands, the *kumbha* temple-spire border, and a stepped **ikat diamond** whose rows are slightly misregistered, like real tie-dyed yarn. The loading animation weaves that diamond row by row.
+- **Type:** Ek Type's **Anek** superfamily (an Indian foundry) for Latin, Odia and Devanagari, used condensed like Indian poster type. Odia script appears as a large graphic element. Weave stories are set in Tiro and Noto Serif Oriya.
+- **Flow named after weaving:** *Tana* (warp) = your photo, *Bana* (weft) = your voice, *Buna* (woven) = the listing, *Haat* (market) = the shop page.
+- **Hard edges and print-style offset shadows; hand-drawn line icons, no emojis.**
+
+Tokens live in `src/app/globals.css`; the motifs live in `src/components/Motifs.tsx`.
+
 ## Project layout
 
 ```

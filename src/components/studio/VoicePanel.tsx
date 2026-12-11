@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MAX_SECONDS, startRecording, type Recording } from "@/lib/client/audio";
 import { browserSpeechAvailable, listen, type Listening } from "@/lib/client/speech";
 import { SPEECH_LANGS, type Sample } from "@/lib/samples";
+import { Icon } from "../Motifs";
 import { Button, Chip, inputCls } from "../ui";
 import type { AppStatus } from "./Studio";
 
@@ -140,7 +141,7 @@ export function VoicePanel({
               setGnaniFailed(false);
               setError(null);
             }}
-            className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${l.code === lang ? "border-kumkum bg-kumkum text-white" : "border-line bg-white hover:border-kumkum/50"}`}
+            className={`border-2 px-3.5 py-1.5 text-base font-semibold transition ${l.code === lang ? "border-kala bg-kala text-kora-light" : "border-kala/30 bg-white hover:border-kala"}`}
           >
             {l.label}
           </button>
@@ -152,13 +153,13 @@ export function VoicePanel({
           onClick={phase === "recording" ? stop : start}
           disabled={phase === "transcribing" || engine === "none"}
           aria-label={phase === "recording" ? "Stop recording" : "Start recording"}
-          className={`grid h-20 w-20 flex-none place-items-center rounded-full text-3xl text-white shadow-lg transition disabled:opacity-50 ${phase === "recording" ? "recording-ring bg-kumkum-deep" : "bg-kumkum hover:scale-105"}`}
+          className={`grid h-20 w-20 flex-none place-items-center border-2 border-kala text-white transition disabled:opacity-50 ${phase === "recording" ? "recording-ring bg-rani" : "bg-kala shadow-[4px_4px_0_0_var(--rani)] hover:bg-rani"}`}
           style={phase === "recording" && engine === "gnani" ? { transform: `scale(${1 + level * 0.12})` } : undefined}
         >
-          {phase === "recording" ? "■" : phase === "transcribing" ? "…" : "🎙️"}
+          {phase === "recording" ? <Icon name="stop" className="h-8 w-8" /> : phase === "transcribing" ? <span className="condensed text-3xl font-bold">…</span> : <Icon name="mic" className="h-9 w-9" />}
         </button>
         <div className="min-w-0">
-          <div className="font-semibold">
+          <div className="text-lg font-bold">
             {phase === "recording"
               ? `ଶୁଣୁଛି… Listening ${engine === "gnani" ? `${seconds.toFixed(0)}s / ${MAX_SECONDS}s` : ""}`
               : phase === "transcribing"
@@ -168,7 +169,7 @@ export function VoicePanel({
           <p className="text-sm text-muted">Your name, village, the weave, cotton or silk, and how many days it took.</p>
           <div className="mt-1.5">
             {engine === "gnani" ? (
-              <Chip tone="indigo">Gnani Vachana · {langMeta?.en}</Chip>
+              <Chip tone="nila">Gnani Vachana · {langMeta?.en}</Chip>
             ) : engine === "browser" ? (
               <Chip>
                 Browser speech · {langMeta?.en}
@@ -181,11 +182,11 @@ export function VoicePanel({
         </div>
       </div>
 
-      {error && <p className="mt-3 rounded-xl bg-turmeric/15 px-3 py-2 text-sm">{error}</p>}
+      {error && <p className="mt-3 border-l-4 border-haldi bg-haldi/10 px-3 py-2 text-sm">{error}</p>}
 
       <div className="mt-4">
         <textarea
-          className={`${inputCls} min-h-28 font-[inherit] leading-relaxed`}
+          className={`${inputCls} min-h-28 text-lg leading-relaxed`}
           value={transcript + (interim ? ` ${interim}` : "")}
           onChange={(e) => onTranscript(e.target.value)}
           placeholder="ମୋ ନାମ… / मेरा नाम… / My name is…  (you can also type)"
@@ -201,7 +202,7 @@ export function VoicePanel({
               setError(null);
             }}
           >
-            ▶ Use sample voice note
+            <Icon name="arrow" className="h-4 w-4" /> Use sample voice note
           </Button>
           {transcript && (
             <button className="text-sm text-muted underline" onClick={() => onTranscript("")}>

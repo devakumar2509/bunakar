@@ -6,11 +6,12 @@
 
 export type Backdrop = { id: string; label: string; labelOr: string; inner: string; outer: string; floor: string };
 
+/** Backdrops named after the yarns and dyes of the loom. */
 export const BACKDROPS: Backdrop[] = [
-  { id: "ivory", label: "Ivory", labelOr: "ଧଳା", inner: "#fffaf1", outer: "#eadcc4", floor: "rgba(80,50,20,0.22)" },
-  { id: "kumkum", label: "Kumkum", labelOr: "ସିନ୍ଦୂରୀ", inner: "#9b2635", outer: "#4a0d16", floor: "rgba(0,0,0,0.35)" },
-  { id: "indigo", label: "Indigo", labelOr: "ନୀଳ", inner: "#33427f", outer: "#141b3c", floor: "rgba(0,0,0,0.35)" },
-  { id: "sand", label: "Sand", labelOr: "ବାଲି", inner: "#f6e9d2", outer: "#d9c19a", floor: "rgba(80,50,20,0.25)" },
+  { id: "kora", label: "Kora (raw cotton)", labelOr: "କୋରା", inner: "#f7f4ee", outer: "#d9d2c3", floor: "rgba(40,30,20,0.22)" },
+  { id: "kala", label: "Kala (black)", labelOr: "କଳା", inner: "#34302c", outer: "#0e0d0c", floor: "rgba(0,0,0,0.45)" },
+  { id: "nila", label: "Nila (indigo)", labelOr: "ନୀଳ", inner: "#3a4ea6", outer: "#141c4c", floor: "rgba(0,0,0,0.4)" },
+  { id: "rani", label: "Rani (pink)", labelOr: "ରାଣୀ", inner: "#f3c7d6", outer: "#d98aa6", floor: "rgba(80,10,40,0.25)" },
 ];
 
 export function loadImage(src: Blob | string): Promise<HTMLImageElement> {

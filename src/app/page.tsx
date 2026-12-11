@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon, IkatDiamond } from "@/components/Motifs";
 import { SiteHeader } from "@/components/SiteHeader";
 import { inr } from "@/lib/i18n";
 import { listListings } from "@/lib/server/listings";
@@ -6,29 +7,35 @@ import { WEAVE_BY_ID } from "@/lib/weaves";
 
 export const dynamic = "force-dynamic";
 
-const STEPS = [
-  { icon: "📷", or: "ଫଟୋ ଉଠାନ୍ତୁ", en: "Snap a photo", body: "Any phone photo. The background is removed on the phone and the saree is placed on a clean studio backdrop." },
-  { icon: "🎙️", or: "କହନ୍ତୁ", en: "Speak in Odia", body: "Name, village, weave, cotton or silk, days on the loom. Odia, Hindi, Bengali or English." },
-  { icon: "🛍️", or: "ବିକନ୍ତୁ", en: "Sell directly", body: "English + Hindi listing with the weave's story, a fair price, and a shop page with a UPI QR." },
+const LOOM = [
+  {
+    term: "Tana",
+    meaning: "the warp",
+    or: "ଫଟୋ ଉଠାନ୍ତୁ",
+    en: "Snap a photo",
+    body: "Any phone photo, on any floor or chair. The background is removed on the phone itself and the cloth is set on a clean studio backdrop.",
+  },
+  {
+    term: "Bana",
+    meaning: "the weft",
+    or: "କହନ୍ତୁ",
+    en: "Speak in Odia",
+    body: "Your name, your village, the weave, cotton or silk, and how many days it took on the loom. Odia, Hindi, Bengali or English.",
+  },
+  {
+    term: "Buna",
+    meaning: "the woven cloth",
+    or: "ବିକନ୍ତୁ",
+    en: "Sell directly",
+    body: "An English + Hindi listing with the story of your weave, a fair price, and a shop page with a UPI QR. The money comes straight to you.",
+  },
 ];
 
 const STACK = [
-  {
-    name: "Prune",
-    role: "AI gateway",
-    body: "Every AI call goes through Prune: provider keys stay in its vault, Shield blocks prompt injection, spend caps and per-weaver cost attribution keep each listing at a fraction of a rupee.",
-  },
-  {
-    name: "Gnani Vachana",
-    role: "Indian-language voice",
-    body: "Speech-to-text for Hindi, Bengali and English voice notes, and a Hindi voice that reads the listing back to the weaver before it goes live.",
-  },
-  {
-    name: "On-device background removal",
-    role: "Open-source IS-Net model",
-    body: "Runs in the browser with WebAssembly, so the photo isn't uploaded just to clean it up.",
-  },
-  { name: "UPI", role: "Payments", body: "A upi://pay QR and deep link with the amount pre-filled. Money goes straight to the weaver's account." },
+  { name: "Prune", role: "AI gateway", body: "Every AI call goes through Prune. Provider keys stay in its vault, Shield blocks prompt injection, and spend caps plus per-weaver cost keep each listing at a few paise." },
+  { name: "Gnani Vachana", role: "Indian-language voice", body: "Speech-to-text for Hindi, Bengali and English voice notes, and a Hindi voice that reads the listing back before it goes live." },
+  { name: "On-device cut-out", role: "Open-source IS-Net", body: "Runs in the browser with WebAssembly. The photo isn't uploaded just to clean it up." },
+  { name: "UPI", role: "Payments", body: "A upi://pay QR and deep link with the amount filled in. No gateway, no commission." },
 ];
 
 export default async function Home() {
@@ -37,82 +44,112 @@ export default async function Home() {
     <>
       <SiteHeader active="home" />
       <main className="flex-1">
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-kumkum">For Sambalpuri, Bomkai &amp; all Odisha handloom weavers</p>
-            <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-              From loom to listing in <span className="text-kumkum">30 seconds.</span>
-            </h1>
-            <p className="mt-3 text-2xl" lang="or">
-              ଫଟୋ ଉଠାନ୍ତୁ · କହନ୍ତୁ · ବିକନ୍ତୁ
-            </p>
-            <p className="mt-4 max-w-xl text-lg text-muted">
-              Weavers make beautiful sarees but lose most of the profit to middlemen because photographing, describing, pricing and listing online is hard.
-              Bunakar does all four from one phone photo and a few spoken lines.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/studio" className="rounded-full bg-kumkum px-6 py-3.5 font-semibold text-white shadow-lg hover:bg-kumkum-deep">
-                ✨ Open the studio
-              </Link>
-              <Link href="/spend" className="rounded-full border border-line px-6 py-3.5 font-semibold hover:bg-line/50">
-                See what the AI costs
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -left-2 top-6 w-[46%] -rotate-6 overflow-hidden rounded-2xl border-4 border-white shadow-xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/samples/sambalpuri-folded.jpg" alt="A phone photo of a folded saree on a chair" className="aspect-[4/5] w-full object-cover" />
-              <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">phone photo</span>
-            </div>
-            <div className="ml-auto w-[72%] rotate-2 rounded-3xl border border-line bg-card p-3 shadow-2xl">
-              {/* Studio shot produced by Bunakar from the phone photo on the left. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/samples/sambalpuri-studio.jpg" alt="The same saree as a studio product shot" className="aspect-[4/5] w-full rounded-2xl object-cover" />
-              <div className="px-1 pb-1 pt-3">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-kumkum">Sambalpuri Bandha</div>
-                <div className="font-display text-base font-semibold leading-tight">Handwoven Cotton Saree</div>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="font-display text-lg font-semibold">₹11,200</span>
-                  <span className="rounded-full bg-kumkum px-2.5 py-1 text-[11px] font-semibold text-white">Pay with UPI</span>
-                </div>
+        {/* ── Hero on the loom ────────────────────────────────────── */}
+        <section className="relative overflow-hidden bg-kala text-kora-light">
+          <div
+            aria-hidden
+            className="absolute inset-0 opacity-60"
+            style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(236,231,220,0.06) 0 1px, transparent 1px 9px)" }}
+          />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 lg:grid-cols-[1.15fr_1fr]">
+            <div>
+              <p className="kicker text-rani">For the weavers of Bargarh · Sonepur · Sambalpur · Nuapatna</p>
+              <div className="display mt-4 select-none text-[22vw] leading-[0.8] text-kora-light sm:text-[9.5rem]" lang="or" aria-hidden>
+                ବୁଣାକାର
+              </div>
+              <h1 className="display mt-5 text-5xl uppercase sm:text-6xl">
+                From loom to listing
+                <br />
+                in <span className="text-rani">30 seconds</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-lg text-kora-light/80">
+                Weavers make beautiful sarees but lose most of the profit to middlemen, because photographing, describing, pricing and listing online is hard. Bunakar does
+                all four from one phone photo and a few spoken lines.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/studio" className="btn-print condensed inline-flex items-center gap-2 border-2 border-kora-light bg-kora-light px-6 py-4 text-lg font-extrabold uppercase tracking-wide text-kala">
+                  <Icon name="weave" className="h-6 w-6" /> Open the studio
+                </Link>
+                <Link href="/spend" className="condensed inline-flex items-center gap-2 border-2 border-kora-light/60 px-6 py-4 text-lg font-bold uppercase tracking-wide hover:border-kora-light">
+                  See what the AI costs
+                </Link>
               </div>
             </div>
+
+            <figure className="relative mx-auto w-full max-w-md">
+              <div className="grid grid-cols-[0.8fr_1fr] items-end gap-0">
+                <div className="relative z-0 -mr-6 mb-10 border-2 border-kora-light/70">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/samples/sambalpuri-folded.jpg" alt="A phone photo of a folded saree on a chair" className="aspect-[4/5] w-full object-cover grayscale-[35%]" />
+                  <span className="kicker absolute left-0 top-0 bg-kala px-2 py-1 text-kora-light">Phone photo</span>
+                </div>
+                <div className="relative z-10 border-2 border-kora-light bg-kora-light shadow-[8px_8px_0_0_var(--rani)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/samples/sambalpuri-studio.jpg" alt="The same saree as a studio product shot" className="aspect-[4/5] w-full object-cover" />
+                  <div className="pasapalli-sm h-2" />
+                  <div className="px-3 pb-3 pt-2 text-kala">
+                    <div className="kicker text-rani">Sambalpuri Bandha</div>
+                    <div className="condensed text-lg font-bold leading-tight">Handwoven Cotton Saree</div>
+                    <div className="mt-1 flex items-center justify-between">
+                      <span className="display text-2xl">₹11,200</span>
+                      <span className="kicker bg-suga px-2 py-1 text-white">Pay · UPI</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption className="mt-4 text-xs text-kora-light/60">Real output: the left photo went into Bunakar, the right card came out.</figcaption>
+            </figure>
           </div>
+          <div className="kumbha" aria-hidden />
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-8">
-          <div className="grid gap-4 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <div key={s.en} className="rounded-3xl border border-line bg-card p-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-kumkum/10 text-xl">{s.icon}</span>
-                  <span className="text-xs font-bold text-muted">STEP {i + 1}</span>
+        {/* ── Tana · Bana · Buna ──────────────────────────────────── */}
+        <section className="mx-auto max-w-6xl px-4 py-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display text-4xl uppercase sm:text-5xl">
+              Tana · Bana · <span className="text-rani">Buna</span>
+            </h2>
+            <p className="max-w-md text-muted">On a loom, the warp and the weft become cloth. In Bunakar, your photo and your voice become a shop.</p>
+          </div>
+          <div className="mt-8 grid gap-0 border-2 border-kala md:grid-cols-3">
+            {LOOM.map((s, i) => (
+              <div key={s.term} className={`bg-kora-light p-6 ${i > 0 ? "border-t-2 border-kala md:border-l-2 md:border-t-0" : ""}`}>
+                <div className="flex items-center justify-between">
+                  <span className="display text-6xl text-kala/15">0{i + 1}</span>
+                  <IkatDiamond size={7} cell={4} color={i === 2 ? "var(--rani)" : i === 1 ? "var(--nila)" : "var(--kala)"} core="var(--kora-light)" />
                 </div>
-                <h3 className="mt-3 text-xl font-semibold" lang="or">
+                <div className="kicker mt-3 text-rani">
+                  {s.term} · {s.meaning}
+                </div>
+                <h3 className="mt-1 text-2xl font-bold" lang="or">
                   {s.or}
                 </h3>
-                <div className="font-medium text-muted">{s.en}</div>
-                <p className="mt-2 text-[15px] leading-relaxed">{s.body}</p>
+                <div className="font-semibold text-muted">{s.en}</div>
+                <p className="mt-3 text-[15px] leading-relaxed">{s.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         {listings.length > 0 && (
-          <section className="mx-auto max-w-6xl px-4 py-8">
-            <h2 className="font-display text-2xl font-semibold">Recently opened shops</h2>
-            <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
+          <section className="mx-auto max-w-6xl px-4 pb-14">
+            <div className="flex items-end justify-between gap-4 border-b-2 border-kala pb-3">
+              <h2 className="display text-4xl uppercase">The haat</h2>
+              <span className="kicker text-muted" lang="or">
+                ହାଟ · shops opened with Bunakar
+              </span>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-3">
               {listings.map((l) => (
-                <Link key={l.slug} href={`/s/${l.slug}`} className="group overflow-hidden rounded-3xl border border-line bg-card">
+                <Link key={l.slug} href={`/s/${l.slug}`} className="group border-2 border-kala bg-kora-light transition hover:shadow-[5px_5px_0_0_var(--rani)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/img/${l.image}`} alt={l.title.en} className="aspect-[4/5] w-full object-cover transition group-hover:scale-[1.02]" />
+                  <img src={`/api/img/${l.image}`} alt={l.title.en} className="aspect-[4/5] w-full object-cover" />
+                  <div className="pasapalli-sm h-2" />
                   <div className="p-3">
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-kumkum">{WEAVE_BY_ID[l.product.weave].name.en}</div>
-                    <div className="line-clamp-2 font-medium leading-snug">{l.title.en}</div>
+                    <div className="kicker text-rani">{WEAVE_BY_ID[l.product.weave].name.en}</div>
+                    <div className="condensed line-clamp-2 text-lg font-bold leading-tight">{l.title.en}</div>
                     <div className="mt-1 flex items-center justify-between text-sm">
-                      <span className="font-semibold">{inr(l.price)}</span>
+                      <span className="display text-xl">{inr(l.price)}</span>
                       <span className="truncate pl-2 text-muted">{l.weaver.name}</span>
                     </div>
                   </div>
@@ -122,23 +159,31 @@ export default async function Home() {
           </section>
         )}
 
-        <section className="mx-auto max-w-6xl px-4 py-10">
-          <h2 className="font-display text-2xl font-semibold">How it&apos;s built</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {STACK.map((s) => (
-              <div key={s.name} className="rounded-3xl border border-line bg-card p-6">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-lg font-semibold">{s.name}</h3>
-                  <span className="text-xs font-medium uppercase tracking-wider text-muted">{s.role}</span>
+        <section className="border-y-2 border-kala bg-kora-light">
+          <div className="mx-auto max-w-6xl px-4 py-14">
+            <h2 className="display text-4xl uppercase">What it&apos;s woven from</h2>
+            <div className="mt-6 grid gap-0 border-2 border-kala sm:grid-cols-2">
+              {STACK.map((s, i) => (
+                <div key={s.name} className={`p-6 ${i % 2 === 1 ? "sm:border-l-2 sm:border-kala" : ""} ${i > 0 ? "border-t-2 border-kala" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="condensed text-2xl font-extrabold uppercase">{s.name}</h3>
+                    <span className="kicker text-muted">{s.role}</span>
+                  </div>
+                  <p className="mt-2 text-[15px] leading-relaxed">{s.body}</p>
                 </div>
-                <p className="mt-2 text-[15px] leading-relaxed">{s.body}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
       </main>
-      <footer className="border-t border-line py-6 text-center text-sm text-muted">
-        Bunakar · ବୁଣାକାର — built at HackOdisha 6.0 · Sample photos from Wikimedia Commons (see README)
+      <footer className="bg-kala text-kora-light">
+        <div className="pasapalli-sm h-2" />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-kora-light/70">
+          <span>
+            <span lang="or">ବୁଣାକାର</span> · Bunakar — built at HackOdisha 6.0
+          </span>
+          <span>Sample photos: Wikimedia Commons (see README)</span>
+        </div>
       </footer>
     </>
   );

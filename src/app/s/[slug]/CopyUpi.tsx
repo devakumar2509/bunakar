@@ -12,10 +12,10 @@ export function CopyUpi({ upiId }: { upiId: string }) {
           setTimeout(() => setCopied(false), 1500);
         })
       }
-      className="mt-1 max-w-full truncate rounded-lg bg-line/60 px-2 py-1 font-mono text-xs"
+      className="mt-2 max-w-full truncate border border-kala/40 bg-white px-2 py-1 font-mono text-xs hover:border-kala"
       title="Copy UPI ID"
     >
-      {copied ? "Copied ✓" : upiId}
+      {copied ? "Copied" : upiId}
     </button>
   );
 }
