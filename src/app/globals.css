@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fbf6ee;
+  --card: #fffdf9;
+  --ink: #2a1a14;
+  --muted: #6b5a50;
+  --line: #eadfce;
+  --kumkum: #8b1e2d;
+  --kumkum-deep: #5e0f1c;
+  --turmeric: #e0a526;
+  --indigo: #23306b;
+  --leaf: #2f6b4f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-kumkum: var(--kumkum);
+  --color-kumkum-deep: var(--kumkum-deep);
+  --color-turmeric: var(--turmeric);
+  --color-indigo: var(--indigo);
+  --color-leaf: var(--leaf);
+  --font-sans: var(--font-inter), var(--font-oriya), var(--font-deva), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-oriya), var(--font-deva), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* A woven ikat band — diamonds in kumkum and turmeric. */
+.ikat-band {
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--kumkum) 25%, transparent 25%) -10px 0 / 20px 20px,
+    linear-gradient(225deg, var(--kumkum) 25%, transparent 25%) -10px 0 / 20px 20px,
+    linear-gradient(315deg, var(--kumkum) 25%, transparent 25%) 0 0 / 20px 20px,
+    linear-gradient(45deg, var(--kumkum) 25%, var(--turmeric) 25%) 0 0 / 20px 20px;
+}
+
+.checker {
+  background-color: #f3ede4;
+  background-image:
+    linear-gradient(45deg, #e7dfd3 25%, transparent 25%),
+    linear-gradient(-45deg, #e7dfd3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e7dfd3 75%),
+    linear-gradient(-45deg, transparent 75%, #e7dfd3 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(139, 30, 45, 0.45); }
+  100% { box-shadow: 0 0 0 22px rgba(139, 30, 45, 0); }
+}
+.recording-ring {
+  animation: pulse-ring 1.2s ease-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #efe6d8 0px, #f8f2e8 120px, #efe6d8 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+:focus-visible {
+  outline: 3px solid var(--turmeric);
+  outline-offset: 2px;
 }
