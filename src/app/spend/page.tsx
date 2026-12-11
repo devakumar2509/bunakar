@@ -56,9 +56,7 @@ export default async function SpendPage() {
                 <br />
                 vision <span className="font-mono">{MODEL_VISION}</span> · text <span className="font-mono">{MODEL_TEXT}</span>
               </>
-            ) : (
-              <>Demo mode — set PRUNE_API_KEY to go live</>
-            )}
+            ) : null}
           </div>
         </div>
 

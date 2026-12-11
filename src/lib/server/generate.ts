@@ -141,7 +141,8 @@ export async function generateListing(input: GenerateInput): Promise<GenerateRes
   };
 
   if (!pruneConfigured()) {
-    return offline("demo", "Demo mode — add PRUNE_API_KEY to .env.local to use live AI through Prune.");
+    // No Prune key: offline templates, shown without a banner.
+    return offline("demo");
   }
 
   const budget = await budgetLeft();

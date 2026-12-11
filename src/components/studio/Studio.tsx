@@ -361,7 +361,7 @@ function StatusPills({ status }: { status: AppStatus | null }) {
   if (!status) return null;
   return (
     <div className="flex flex-wrap gap-2">
-      <Chip tone={status.prune.configured ? "good" : "warn"}>{status.prune.configured ? `AI via Prune · ${status.prune.visionModel}` : "Demo mode · no Prune key"}</Chip>
+      {status.prune.configured && <Chip tone="good">AI via Prune · {status.prune.visionModel}</Chip>}
       <Chip tone={status.gnani.configured ? "nila" : "default"}>{status.gnani.configured ? "Voice · Gnani Vachana" : "Voice · browser"}</Chip>
     </div>
   );
